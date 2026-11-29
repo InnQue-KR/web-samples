@@ -1,71 +1,182 @@
+<div align="center">
+
 # web-samples
 
-InnQue 포트폴리오용 **가상** 샘플 사이트 모음입니다. 모든 상호·주소·연락처·인물·가격은 가상이고, 모든 HTML은 `noindex, nofollow`입니다. 샘플 폼은 입력값을 전송·저장하지 않습니다.
+**InnQue가 직접 만든 웹사이트 샘플 모음 — 가상 브랜드로 만든 비거래 데모**
 
-| sample-id | 내용 | 경로 |
-|---|---|---|
-| `landing-01` | 셈틈 수학학원(가상) 랜딩 PREMIUM | `sites/landing-01/` → `dist/landing-01/` |
-| `company-01` | 도람정밀(가상) 기업 홈페이지 DELUXE, 콘텐츠 URL 10개 + 404 | `sites/company-01/` → `dist/company-01/` ([목록](sites/company-01/README.md)) |
+[![Demo](https://img.shields.io/badge/demo-samples.innque.co.kr-1B2A4A)](https://samples.innque.co.kr/)
+![Samples](https://img.shields.io/badge/samples-2-C94A0C)
+![Status](https://img.shields.io/badge/status-sample%20%C2%B7%20non--transactional-lightgrey)
+![Node.js](https://img.shields.io/badge/Node.js-24.x-339933?logo=node.js&logoColor=white)
+![Astro](https://img.shields.io/badge/Astro-7-BC52EE?logo=astro&logoColor=white)
+![TypeScript](https://img.shields.io/badge/TypeScript-6.0-3178C6?logo=typescript&logoColor=white)
+![Playwright](https://img.shields.io/badge/Playwright-smoke-2EAD33?logo=playwright&logoColor=white)
 
-## 고정 버전
+[소개](#소개) · [샘플](#샘플) · [화면](#화면) · [빠른 시작](#빠른-시작) · [구조](#구조) · [로드맵](#로드맵) · [문서](#문서) · [라이선스](#라이선스)
 
-| 항목 | 버전 | 근거 |
-|---|---|---|
-| Node.js | 24.22.3 (LTS "Krypton") | `.nvmrc`, `package.json` engines `>=24.22.3 <25`, `.npmrc` engine-strict |
-| npm | 11.19.1 | `packageManager` |
-| Astro | 7.4.12 | 2026-11-15 npm 최신 안정판, exact 고정 |
-| TypeScript / @astrojs/check | 6.0.3 / 0.9.12 | @astrojs/check가 TS 7을 아직 지원하지 않아 6.x |
-| Pretendard | 1.3.9 | 공식 npm 패키지의 가변 dynamic-subset을 변경 없이 복사. company-01은 화면 글자만 담은 파생본 Doram Sans(아래)를 먼저 쓰고 공식 파일은 폼 입력의 범위 밖 글자용(입력 칸 초점 때·JS 꺼짐 때만 연결. 정적 콘텐츠 글자는 파생본 재생성) |
-| fontTools / brotli (company-01 글꼴 재생성 전용) | 4.68.0 / 1.2.1 | `sites/company-01/scripts/font-requirements.txt`(PyPI 해시 고정). 빌드·검사에는 필요 없음 |
-| IBM Plex Mono (company-01) | 1.1.0 | 공식 Latin1 woff2 2개를 변경 없이 저장소에 둠(npm 패키지는 설치 때 원격 측정을 실행해 의존성으로 넣지 않음) |
-| Playwright(검사용) | 1.65.1 | Chromium headless shell |
+<table>
+  <tr>
+    <td width="50%"><a href="https://samples.innque.co.kr/landing-01/"><img src="docs/assets/readme/landing-01-pc.png" alt="셈틈 수학학원(가상) 랜딩 첫 화면"></a></td>
+    <td width="50%"><a href="https://samples.innque.co.kr/company-01/"><img src="docs/assets/readme/company-01-pc.png" alt="도람정밀(가상) 기업 홈페이지 첫 화면"></a></td>
+  </tr>
+</table>
 
-의존성은 루트 `package-lock.json` 하나로 고정합니다(npm workspaces: `packages/*`, `sites/*`).
+<sub>왼쪽: 셈틈 수학학원(가상) 랜딩 · 오른쪽: 도람정밀(가상) 기업 홈페이지. 상호·주소·연락처·인물·가격은 모두 가상입니다.</sub>
 
-## 명령
+</div>
 
-```bash
-npm ci                 # lockfile 그대로 설치
-npm run build          # 각 사이트 빌드(+ Pretendard 복사) → dist/<sample-id>/ 로 조립, dist/index.html·404.html·.nojekyll 생성
-npm run check          # astro check(타입) + dist 정적 검사(noindex·샘플 띠 랜드마크·OG 전체 주소·외부 주소·경로·폼 잠금·data-track·글꼴 범위·전송량, company-01 URL 10개·OG·파생 글꼴 해시·글자 범위)
-npx playwright install chromium   # smoke 처음 한 번
-npm run smoke          # 두 사이트 브라우저 smoke → qa-output/<sample-id>/smoke.json, PNG
-npm run smoke:landing-01   # 랜딩만(95개 항목)
-npm run smoke:company-01   # 기업만(185개 항목)
-npm run preview        # http://127.0.0.1:4321/landing-01/ · /company-01/ (dist를 GitHub Pages처럼 제공, 없는 경로는 루트 404)
-npm run zip            # out/ 에 소스 ZIP·배포 ZIP과 SHA-256
+---
+
+## 소개
+
+web-samples는 [InnQue](https://github.com/InnQue-KR)가 웹사이트 제작 결과물을 보여 주려고 **직접 만든 샘플 사이트**를 모은 저장소입니다. 학원 랜딩 페이지, 제조 기업 홈페이지처럼 실제 납품 유형과 같은 구성으로 만들되, 브랜드와 내용은 모두 지어낸 것입니다.
+
+> [!IMPORTANT]
+> 여기 있는 사이트는 **실제 업체가 아닙니다.** 상호·주소·연락처·인물·가격·사례는 모두 가상이고, 기획·문구·이미지 제작에 AI를 활용했습니다.
+> 샘플은 **주문·예약·결제·문의를 받지 않습니다.** 상담 신청·견적 문의 폼은 입력값을 전송하거나 저장하지 않고, 전화·메일 버튼은 연결 대신 안내만 띄웁니다.
+
+모든 샘플에 공통으로 적용한 것:
+
+- 🏷️ **샘플임을 숨기지 않음** — 모든 페이지 맨 위에 샘플 띠, 바닥글에 가상·AI 활용 고지
+- 🔒 **보내지 않는 폼** — 네트워크·주소·콘솔·쿠키·저장소에 입력값을 남기지 않음. JS가 꺼져도 전송되지 않게 입력을 잠금
+- 🚫 **검색·추적 없음** — 모든 HTML `noindex, nofollow`. 외부 CDN·분석·광고 태그, `tel:`·`mailto:` 링크 없음
+- ♿ **접근성·반응형** — 키보드 메뉴 조작·초점 복귀, 오류 요약, 320px 화면부터 PC까지
+- ✅ **자동 검사** — 빌드 결과물 정적 검사와 Playwright 브라우저 smoke, QA를 받은 배포본만 내보내는 출고 gate
+
+## 샘플
+
+| 샘플 | 유형 | 구성 | 바로 보기 | 소스 |
+| --- | --- | --- | --- | --- |
+| **셈틈 수학학원** (가상) `landing-01` | 학원 랜딩 페이지 | 한 페이지 8구역(첫 화면·수업 방식·반 안내·선생님·상담 순서·FAQ·오시는 길·상담 신청) + 모바일 하단 고정 버튼 | [열기](https://samples.innque.co.kr/landing-01/) | [`sites/landing-01`](sites/landing-01/README.md) |
+| **도람정밀** (가상) `company-01` | 제조 기업 홈페이지 | 콘텐츠 페이지 10개(회사 소개·가공 서비스·가공 사례·소식·견적 문의 등) + 404, 하위 메뉴·사례 필터 | [열기](https://samples.innque.co.kr/company-01/) | [`sites/company-01`](sites/company-01/README.md) |
+
+샘플 목록 페이지: <https://samples.innque.co.kr/>
+
+## 화면
+
+### 셈틈 수학학원 (가상) · `landing-01`
+
+중학생 수학 소수반 학원의 겨울방학 상담 신청 랜딩입니다. 수업 방식, 반·교습비 안내(가상 예시), 상담 신청 폼을 한 페이지에 담았습니다.
+
+<table>
+  <tr>
+    <td width="70%"><img src="docs/assets/readme/landing-01-pc.png" alt="landing-01 PC 첫 화면"></td>
+    <td width="30%"><img src="docs/assets/readme/landing-01-mobile.png" alt="landing-01 모바일 첫 화면"></td>
+  </tr>
+  <tr>
+    <td><b>PC 첫 화면</b><br><sub>1280px. 상단 샘플 띠, 막힌 풀이를 표시한 공책 일러스트</sub></td>
+    <td><b>모바일 첫 화면</b><br><sub>390px. 하단 고정 [상담 신청] 버튼</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <table>
+        <tr>
+          <td width="50%"><img src="docs/assets/readme/landing-01-classes-pc.png" alt="landing-01 학년별 반 안내"></td>
+          <td width="50%"><img src="docs/assets/readme/landing-01-apply-pc.png" alt="landing-01 상담 신청 폼"></td>
+        </tr>
+        <tr>
+          <td><b>학년별 반 안내</b><br><sub>반·수업·월 교습비 표. 금액은 모두 가상</sub></td>
+          <td><b>상담 신청 폼</b><br><sub>필수 입력은 연락처와 동의뿐. 입력값은 전송·저장하지 않음</sub></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+### 도람정밀 (가상) · `company-01`
+
+CNC 정밀가공 회사의 기업 홈페이지입니다. 회사 소개·가공 서비스·설비·품질 관리·가공 사례·소식·견적 문의를 여러 페이지로 나눴습니다.
+
+<table>
+  <tr>
+    <td width="70%"><img src="docs/assets/readme/company-01-pc.png" alt="company-01 PC 첫 화면"></td>
+    <td width="30%"><img src="docs/assets/readme/company-01-mobile.png" alt="company-01 모바일 첫 화면"></td>
+  </tr>
+  <tr>
+    <td><b>PC 첫 화면</b><br><sub>1280px. 하위 메뉴가 있는 머리말, 가공 일러스트(실제 사진 아님)</sub></td>
+    <td><b>모바일 첫 화면</b><br><sub>390px. 펼침 메뉴</sub></td>
+  </tr>
+  <tr>
+    <td colspan="2">
+      <table>
+        <tr>
+          <td width="50%"><img src="docs/assets/readme/company-01-cases-pc.png" alt="company-01 가공 사례 목록"></td>
+          <td width="50%"><img src="docs/assets/readme/company-01-quote-pc.png" alt="company-01 견적 문의 폼"></td>
+        </tr>
+        <tr>
+          <td><b>가공 사례</b><br><sub>소재·공정·용도로 거르는 사례 9건. 실제 거래처 이름 없음</sub></td>
+          <td><b>견적 문의</b><br><sub>입력 5개 이하, 첨부 없음. 입력값은 전송·저장하지 않음</sub></td>
+        </tr>
+      </table>
+    </td>
+  </tr>
+</table>
+
+## 빠른 시작
+
+준비물은 Git과 Node.js **24.22.3 이상 24.x**(npm 11)입니다. 계정·API 키·DB는 필요 없습니다.
+
+```sh
+git clone https://github.com/InnQue-KR/web-samples.git
+cd web-samples
+npm ci
+npm run build     # dist/<sample-id>/ 로 조립
+npm run preview   # http://127.0.0.1:4321/landing-01/ · /company-01/
 ```
 
-Chromium 실행에 시스템 라이브러리(libglib, libnss3 등)가 없으면 `npx playwright install-deps chromium`(root 필요)을 쓰거나, root가 없으면 해당 .deb를 사용자 폴더에 풀어 `LD_LIBRARY_PATH`와 `FONTCONFIG_FILE`을 지정합니다.
+검사까지 돌리려면:
+
+```sh
+npm run check                     # 타입 검사 + 빌드 결과물 정적 검사
+npx playwright install chromium   # 처음 한 번
+npm run smoke                     # 두 사이트 브라우저 smoke → qa-output/
+```
+
+전체 명령, 고정 버전, Chromium 시스템 라이브러리 준비는 [개발 안내](docs/development.md)에 있습니다.
 
 ## 구조
 
+각 샘플은 독립 Astro 앱이고, `/<sample-id>/` 하위 경로로 빌드해 `dist/` 하나로 합칩니다. 여러 샘플에서 실제로 반복되는 것(noindex head, 샘플 띠, 보내지 않는 폼, 연결 대신 안내)만 공통 틀 `sample-kit`에 둡니다. 색·글꼴·배치는 샘플마다 따로입니다.
+
 ```text
-package.json  package-lock.json  .nvmrc  .npmrc
-packages/sample-kit/     모든 샘플 공통의 최소 틀(브랜드 없음)
-  SampleHead.astro       공통 <head>: robots noindex,nofollow 고정, OG(og:image·og:url 전체 주소, 404는 og:url 없음), favicon (외부 CDN·분석 없음)
-  SampleStrip.astro      맨 위 샘플 띠(aria-label 붙은 aside 랜드마크)
-  origin.mjs             예정 공개 origin(https://samples.innque.co.kr). 각 사이트 astro.config의 site. 공개 완료를 뜻하지 않음
-  sample-notice.ts       전화·메일 등은 연결 대신 안내(toast)
-  sample-form.ts         미전송 샘플 폼: submit 차단을 붙인 뒤에만 fieldset 잠금 해제
-  scripts/copy-pretendard.mjs   Pretendard 공식 파일을 변경 없이 public/fonts로 복사
-sites/<sample-id>/       독립 Astro 앱(base=/<sample-id>/). 색·글꼴 크기·배치 토큰은 사이트마다 따로
-  src/{pages,components,layouts,styles,data/site.json,scripts}  public/  docs/
-scripts/                 assemble(조립) · check-dist(정적 검사) · serve-dist(미리보기) · make_zips.py
-tests/                   smoke-<sample-id>.mjs
+web-samples/
+├── packages/sample-kit/   # 모든 샘플 공통의 최소 틀(브랜드 없음)
+├── sites/
+│   ├── landing-01/        # 셈틈 수학학원(가상) 랜딩
+│   └── company-01/        # 도람정밀(가상) 기업 홈페이지
+├── scripts/               # 조립 · 정적 검사 · 미리보기 · 출고 gate · README 캡처
+├── tests/                 # 사이트별 Playwright smoke
+├── release/               # QA를 받은 배포본 파일 목록(출고 기준)
+└── docs/                  # 개발 안내, README 화면
 ```
 
-공통 틀에는 **실제로 반복되는 것만** 둡니다: noindex head, 샘플 띠, 연결 대신 안내, 미전송 폼 잠금, 글꼴 복사. 회사 브랜드(숯색·도면 격자 등)나 색·간격 값은 공통 기본 테마로 만들지 않습니다. 토큰은 각 사이트 `src/styles/tokens.css`에 같은 이름 체계(`--color-*`, `--text-*`, `--space-*`, `--radius-*`)로 둡니다.
+배포는 `main`의 승인된 commit을 수동 워크플로로 GitHub Pages에 올립니다. 빌드 결과가 QA를 받은 배포본과 파일 하나라도 다르면 배포하지 않습니다([출고 기준](release/README.md)).
 
-## 새 샘플 추가(company-01을 이 순서로 추가함)
+## 로드맵
 
-1. `sites/company-01/` 앱 생성, `astro.config.mjs`의 `site: SAMPLE_ORIGIN`(sample-kit/origin)·`base: '/company-01/'`, `@web-samples/sample-kit` 의존. site가 없으면 SampleHead가 빌드를 멈춤.
-2. 루트에서 `npm install`로 lockfile 갱신(루트 버전·스크립트는 그대로).
-3. `npm run build && npm run check`가 새 사이트도 자동으로 조립·검사합니다. `scripts/check-dist.mjs`의 landing-01 전용 항목은 사이트별로 추가합니다.
+| 항목 | 상태 |
+| --- | --- |
+| 공통 틀 `sample-kit` (noindex head·샘플 띠·보내지 않는 폼) | ✅ 완료 |
+| `landing-01` 셈틈 수학학원(가상) 랜딩 | ✅ 공개 |
+| `company-01` 도람정밀(가상) 기업 홈페이지 | ✅ 공개 |
+| QA 배포본 출고 gate + 수동 Pages 배포 | ✅ 완료 |
+| 다음 샘플 | 정해지는 대로 추가 |
 
-## 지키는 것
+새 샘플을 추가하는 순서는 [개발 안내 › 새 샘플 추가](docs/development.md#새-샘플-추가company-01을-이-순서로-추가함)에 있습니다.
 
-- 모든 HTML `noindex, nofollow`, 상단 샘플 띠, 바닥글 가상·AI 활용 고지
-- InnQue 연락처·홈페이지·SNS 링크, 외부 CDN, 분석·광고 태그 없음. `tel:`·`mailto:` 없음
-- 샘플 폼: 5개 이하 입력, 첨부 없음, 네트워크·URL·콘솔·쿠키·저장소에 입력값을 남기지 않음, JS 없이도 GET 전송 불가
-- 공개 배포·DNS는 별도 대표 승인 전 실행하지 않음
+## 문서
+
+| 문서 | 내용 |
+| --- | --- |
+| [개발 안내](docs/development.md) | 고정 버전, 명령, 저장소 구조, 새 샘플 추가 절차, 지키는 것, README 캡처 |
+| [출고 기준](release/README.md) | QA 배포본 manifest, 배포 워크플로, 사이트를 바꿀 때 순서 |
+| [landing-01 안내](sites/landing-01/README.md) · [운영 안내](sites/landing-01/docs/operations.md) | 파일 구성, 시안에서 바꾼 곳 |
+| [company-01 안내](sites/company-01/README.md) · [운영 안내](sites/company-01/docs/operations.md) | URL 10개, 구조, 글꼴 |
+
+## 라이선스
+
+이 저장소의 라이선스는 **아직 정하지 않았습니다.** 함께 들어 있는 글꼴·아이콘은 각자의 라이선스를 따릅니다(Pretendard·IBM Plex Mono: SIL OFL 1.1, Lucide: ISC). 원문은 [`sites/landing-01/docs/licenses`](sites/landing-01/docs/licenses)·[`sites/company-01/docs/licenses`](sites/company-01/docs/licenses)에 있습니다.
+
+<div align="center">
+<sub>Made by <a href="https://github.com/InnQue-KR">InnQue</a></sub>
+</div>

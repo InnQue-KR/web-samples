@@ -2,7 +2,7 @@
 
 한 페이지 8구역(첫 화면 · 수업 방식 · 반 안내 · 선생님 · 상담 순서 · FAQ · 오시는 길 · 상담 신청) + 모바일 하단 고정 CTA. 디자인 원본은 디자인팀 시안 `landing-01.zip`(SHA-256 `6aea3030…8c28`)입니다.
 
-빌드·검사 명령은 저장소 루트 `README.md`를 봅니다. 이 폴더만 따로 쓸 때: `npm run build` → `dist/` (base `/landing-01/`).
+빌드·검사 명령은 [개발 안내](../../docs/development.md)를 봅니다. 이 폴더만 따로 쓸 때: `npm run build` → `dist/` (base `/landing-01/`).
 
 ## 파일
 
